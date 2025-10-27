@@ -30,19 +30,30 @@ namespace DiceRollingBettingGame_Roman
             Console.WriteLine("Choose an option by writing 1 to 3:");
             string optionStr = Console.ReadLine();
             Console.Clear();
-            int option = int.Parse(optionStr);
-            if (option == 1)
+            if (optionStr == "1" || optionStr == "2" || optionStr == "3")
             {
-                Game();
+                int option = int.Parse(optionStr);
+                if (option == 1)
+                {
+                    Game();
+                }
+                else if (option == 2)
+                {
+                    Rules();
+                }
+                else if (option == 3)
+                {
+                    Environment.Exit(0);
+                }
             }
-            else if (option == 2)
+            else
             {
-                Rules();
+                Console.WriteLine("Wrong Input");
+                Console.WriteLine();
+                Menu();
+                
             }
-            else if (option == 3)
-            {
-                Environment.Exit(0);
-            }
+            
         }
         
         static void Rules()
@@ -62,6 +73,7 @@ namespace DiceRollingBettingGame_Roman
         {
             while (bank > 0)
             {
+                Console.WriteLine($"Your bank: {bank}");
                 Console.WriteLine("Enter the betting amount: ");
                 string betStr = Console.ReadLine();
                 Console.WriteLine();
